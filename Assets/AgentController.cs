@@ -13,7 +13,6 @@ public class AgentController : MonoBehaviour
 
     public Menu menu;
 
-    int isCompletedIndex = 0;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
