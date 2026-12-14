@@ -19,8 +19,6 @@ public class Menu : MonoBehaviour
     {
         Time.timeScale += 1.0f;
         isPaused = false;
-
-
     }
 
     public void ResetSim()
@@ -32,6 +30,5 @@ public class Menu : MonoBehaviour
     {
         Time.timeScale = 0.0f;
         isPaused = true;
-
     }
 }
