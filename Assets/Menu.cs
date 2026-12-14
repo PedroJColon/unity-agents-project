@@ -1,4 +1,6 @@
+using Unity.VectorGraphics;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 public class Menu : MonoBehaviour
@@ -21,7 +23,12 @@ public class Menu : MonoBehaviour
 
     }
 
-public void Stop()
+    public void ResetSim()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    public void Stop()
     {
         Time.timeScale = 0.0f;
         isPaused = true;
