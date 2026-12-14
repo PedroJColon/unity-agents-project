@@ -5,7 +5,6 @@ using UnityEngine.UIElements;
 
 public class Menu : MonoBehaviour
 {
-    
     public bool isPaused = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -13,7 +12,6 @@ public class Menu : MonoBehaviour
         Time.timeScale = 0.0f;
         isPaused = true;
     }
-
 
     public void Play()
     {
