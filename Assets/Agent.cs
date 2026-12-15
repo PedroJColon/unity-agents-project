@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.AI;
@@ -5,12 +6,26 @@ using UnityEngine.AI;
 public class Agent : MonoBehaviour
 {
     public NavMeshAgent agent;
-    public TextMeshPro state;
+    [SerializeField]
+    TextMeshPro textState;
+
+    public string State
+    {
+        get;
+        set;
+    }
+
+
+    public void DisplayState(string stateToDisplay)
+    {
+        textState.text = stateToDisplay;
+    }
+
 
     public void MoveAgent(Vector3 pos)
     {
         agent.SetDestination(pos);
-        state.text = "Moving";
+        textState.text = State;
     }
 
     public bool IsObjectiveReached()
@@ -18,7 +33,6 @@ public class Agent : MonoBehaviour
         float distance = agent.remainingDistance;
         if (distance != Mathf.Infinity && agent.pathStatus == NavMeshPathStatus.PathComplete && agent.remainingDistance == 0 )
         {
-            state.text = "Completed";
             return true;
         }
 
