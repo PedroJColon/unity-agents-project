@@ -1,5 +1,6 @@
 using NUnit.Framework;
 using System.Collections.Generic;
+using System.Threading;
 using UnityEditor;
 using UnityEngine;
 
@@ -9,6 +10,9 @@ public class AgentController : MonoBehaviour
     GameObject[] objectives;
     [SerializeField]
     Agent[] agents;
+
+    float waitAgentTimer = 0f;
+    float maxWaitTiemr = 3f;
 
 
     public Menu menu;
@@ -37,11 +41,28 @@ public class AgentController : MonoBehaviour
         {
             for (int i = 0; i < agents.Length; i++)
             {
-                agents[i].state.text = "Moving";
+                if (agents[i].State == "Paused")
+                {
+                    agents[i].State = "Moving";
+                    agents[i].DisplayState(agents[i].State);
+                }
+
                 if (agents[i].IsObjectiveReached())
                 {
                     // Reroute to different objective
-                    agents[i].MoveAgent(RandomObjectiveRange());
+                    if (waitAgentTimer <  maxWaitTiemr)
+                    {
+                        waitAgentTimer += Time.deltaTime;
+                        agents[i].State = "Re-routing";
+                        agents[i].DisplayState(agents[i].State);
+                    }
+                    else
+                    {
+                        agents[i].MoveAgent(RandomObjectiveRange());
+                        agents[i].State = "Moving";
+                        agents[i].DisplayState(agents[i].State);
+                        waitAgentTimer = 0f;
+                    }
                 }
             }
         }
@@ -49,7 +70,8 @@ public class AgentController : MonoBehaviour
         {
             for (int i = 0; i < agents.Length; i++)
             {
-                agents[i].state.text = "Idle";
+                agents[i].State = "Paused";
+                agents[i].DisplayState(agents[i].State);
             }
         }
     }
