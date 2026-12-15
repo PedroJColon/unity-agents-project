@@ -331,5 +331,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Agent
   agent: {fileID: 5711948472903890004}
-  state: {fileID: 6446873785898590034}
-  objectiveReached: 0
+  textState: {fileID: 6446873785898590034}
