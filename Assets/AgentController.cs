@@ -5,10 +5,10 @@ using UnityEngine;
 
 public class AgentController : MonoBehaviour
 {
-
-    public List<GameObject> objectives = new();
-
-    public List<Agent> agents = new();
+    [SerializeField]
+    GameObject[] objectives;
+    [SerializeField]
+    Agent[] agents;
 
 
     public Menu menu;
@@ -16,10 +16,17 @@ public class AgentController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        for (int i = 0; i < agents.Count; i++)
+        // Instead of setting up the GameObject objectives manually, instead find GameObject objectives with Tag of Finish to do so progamtically
+        // Regardless of how many are added within the scene
+        objectives = GameObject.FindGameObjectsWithTag("Finish");
+
+        // Likewise, this applies also to our Agents as well
+        agents = GameObject.FindObjectsByType<Agent>();
+
+        // Since the game starts paused, set up the agents to start moving to randomly assigned objective
+        for (int i = 0; i < agents.Length; i++)
         {
-            Vector3 objectivePos = objectives[Random.Range(0, objectives.Count)].transform.position;
-            agents[i].MoveAgent(objectivePos);
+            agents[i].MoveAgent(RandomObjectiveRange());
         }
     }
 
@@ -28,23 +35,27 @@ public class AgentController : MonoBehaviour
     {
         if (!menu.isPaused)
         {
-            for (int i = 0; i < agents.Count; i++)
+            for (int i = 0; i < agents.Length; i++)
             {
-                agents[i].IsObjectiveReached();
-                if (agents[i].objectiveReached)
+                agents[i].state.text = "Moving";
+                if (agents[i].IsObjectiveReached())
                 {
                     // Reroute to different objective
-                    Vector3 objectivePos = objectives[Random.Range(0, objectives.Count)].transform.position;
-                    agents[i].MoveAgent(objectivePos);
+                    agents[i].MoveAgent(RandomObjectiveRange());
                 }
             }
         }
         else
         {
-            for (int i = 0; i < agents.Count; i++)
+            for (int i = 0; i < agents.Length; i++)
             {
                 agents[i].state.text = "Idle";
             }
         }
+    }
+
+    Vector3 RandomObjectiveRange()
+    {
+        return objectives[Random.Range(0, objectives.Length)].transform.position;
     }
 }

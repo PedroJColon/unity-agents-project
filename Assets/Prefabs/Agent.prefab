@@ -317,7 +317,7 @@ NavMeshAgent:
   m_Height: 1
   m_BaseOffset: 0.5
   m_WalkableMask: 4294967295
-  m_ObstacleAvoidanceType: 4
+  m_ObstacleAvoidanceType: 3
 --- !u!114 &6516051200972663722
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -331,5 +331,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Agent
   agent: {fileID: 5711948472903890004}
-  obj: {fileID: 0}
   state: {fileID: 6446873785898590034}
+  objectiveReached: 0

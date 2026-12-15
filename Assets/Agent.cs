@@ -4,10 +4,8 @@ using UnityEngine.AI;
 
 public class Agent : MonoBehaviour
 {
-
     public NavMeshAgent agent;
     public TextMeshPro state;
-    public bool objectiveReached = false;
 
     public void MoveAgent(Vector3 pos)
     {
@@ -15,17 +13,16 @@ public class Agent : MonoBehaviour
         state.text = "Moving";
     }
 
-    public void IsObjectiveReached()
+    public bool IsObjectiveReached()
     {
         float distance = agent.remainingDistance;
         if (distance != Mathf.Infinity && agent.pathStatus == NavMeshPathStatus.PathComplete && agent.remainingDistance == 0 )
         {
-            state.text = "Idle";
-            objectiveReached = true;
-            return;
+            state.text = "Completed";
+            return true;
         }
 
-        objectiveReached = false;
+        return false;
     }
 
     // Update is called once per frame
